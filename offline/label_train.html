@@ -334,8 +334,10 @@ function startEditor() {
     }
     if (box) {
       const [x, y, r, b] = box.bounds.map(value => Number(value.toFixed(2)));
+      const w = Number((r - x).toFixed(2)), h = Number((b - y).toFixed(2));
       el("details").textContent = box.label + (box.attributes.box_id ? " · " + box.attributes.box_id : "") +
-        " · (" + x + ", " + y + ") – (" + r + ", " + b + ") px";
+        " · (" + x + ", " + y + ") – (" + r + ", " + b + ") px" +
+        " · " + w + " × " + h + " = " + Number((w * h).toFixed(2)) + " px²";
     } else el("details").textContent = frame.detail || "";
     paint();
   }
